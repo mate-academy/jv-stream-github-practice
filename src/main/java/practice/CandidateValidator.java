@@ -4,7 +4,9 @@ import java.util.function.Predicate;
 import model.Candidate;
 
 public class CandidateValidator implements Predicate<Candidate> {
-
+    private static final int MIN_AGE = 35;
+    private static final int MIN_YEARS_LIVED_IN_UKRAINE = 10;
+    private static final String REQUIRED_NATIONALITY = "Ukrainian";
     /**
      * Your help with a election is needed. Given list of candidates, where each element
      * has Candidate.class type.
@@ -19,8 +21,8 @@ public class CandidateValidator implements Predicate<Candidate> {
      */
     @Override
     public boolean test(Candidate candidate) {
-        if (candidate.getAge() >= 35 && candidate.isAllowedToVote()
-                && candidate.getNationality().equals("Ukrainian")
+        if (candidate.getAge() >= MIN_AGE && candidate.isAllowedToVote()
+                && candidate.getNationality().equals(REQUIRED_NATIONALITY)
                 && livedForTenYears(candidate)) {
             return true;
         }
@@ -31,7 +33,7 @@ public class CandidateValidator implements Predicate<Candidate> {
         String period = candidate.getPeriodsInUkr();
         String[] parsed = period.split("-");
         int nbOfYears = Integer.valueOf(parsed[1]) - Integer.valueOf(parsed[0]);
-        if (nbOfYears >= 10) {
+        if (nbOfYears >= MIN_YEARS_LIVED_IN_UKRAINE) {
             return true;
         }
         return false;
