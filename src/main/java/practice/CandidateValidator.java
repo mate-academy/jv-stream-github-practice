@@ -7,6 +7,7 @@ public class CandidateValidator implements Predicate<Candidate> {
     private static final int MIN_AGE = 35;
     private static final int MIN_YEARS_LIVED_IN_UKRAINE = 10;
     private static final String REQUIRED_NATIONALITY = "Ukrainian";
+
     /**
      * Your help with a election is needed. Given list of candidates, where each element
      * has Candidate.class type.
