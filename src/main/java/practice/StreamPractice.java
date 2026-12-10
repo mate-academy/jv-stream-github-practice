@@ -27,7 +27,8 @@ public class StreamPractice {
      */
     public int findMinEvenNumber(List<String> numbers) {
         return numbers.stream()
-                .flatMap(l -> Arrays.stream(l.trim().split(",")))
+                .flatMap(l -> Arrays.stream(l.split(",")))
+                .map(String::trim)
                 .map(Integer::valueOf)
                 .filter(n -> n % 2 == 0)
                 .min(Comparator.naturalOrder())
