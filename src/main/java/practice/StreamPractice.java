@@ -1,23 +1,18 @@
 package practice;
 
-import java.sql.Array;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Objects;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-
 import model.Candidate;
 import model.Cat;
 import model.Person;
 
 public class StreamPractice {
-    CandidateValidator candidateValidator = new CandidateValidator();
+    private CandidateValidator candidateValidator = new CandidateValidator();
     /**
      * Given list of strings where each element contains 1+ numbers:
      * input = {"5,30,100", "0,22,7", ...}
@@ -25,6 +20,7 @@ public class StreamPractice {
      * If there is no needed data throw RuntimeException with message
      * "Can't get min value from list: < Here is our input 'numbers' >"
      */
+    
     public int findMinEvenNumber(List<String> numbers) {
         return numbers.stream()
                 .flatMap(l -> Arrays.stream(l.split(",")))
@@ -32,7 +28,8 @@ public class StreamPractice {
                 .map(Integer::valueOf)
                 .filter(n -> n % 2 == 0)
                 .min(Comparator.naturalOrder())
-                .orElseThrow(() -> new RuntimeException("Can't get min value from list: " + numbers));
+                .orElseThrow(
+                        () -> new RuntimeException("Can't get min value from list: " + numbers));
     }
 
     /**
@@ -80,7 +77,7 @@ public class StreamPractice {
         .filter(p -> (p.getSex() == Person.Sex.MAN
                 && p.getAge() >= fromAge
                 && p.getAge() <= maleToAge)
-                || ( p.getSex() == Person.Sex.WOMAN
+                || (p.getSex() == Person.Sex.WOMAN
                 && p.getAge() >= fromAge
                 && p.getAge() <= femaleToAge))
                 .collect(Collectors.toList());
