@@ -27,7 +27,7 @@ public class StreamPractice {
      */
     public int findMinEvenNumber(List<String> numbers) {
         return numbers.stream()
-                .flatMap(l -> Arrays.stream(l.split(",")))
+                .flatMap(l -> Arrays.stream(l.trim().split(",")))
                 .map(Integer::valueOf)
                 .filter(n -> n % 2 == 0)
                 .min(Comparator.naturalOrder())
@@ -59,7 +59,7 @@ public class StreamPractice {
     public List<Person> selectMenByAge(List<Person> peopleList, int fromAge, int toAge) {
         return peopleList.stream()
                 .filter(p -> p.getSex().equals(Person.Sex.MAN)
-                && p.getAge() > fromAge && p.getAge() <= toAge)
+                && p.getAge() >= fromAge && p.getAge() <= toAge)
                 .collect(Collectors.toList());
     }
 
